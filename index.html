@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2DY CONNECT — Experts Fibre Optique & Télécom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg:        #faf9f7;
+      --white:     #ffffff;
+      --surface:   #f3f0eb;
+      --accent:    #e8630a;
+      --accent-d:  #c44f04;
+      --accent-l:  #fff3eb;
+      --accent-m:  rgba(232,99,10,0.12);
+      --amber:     #f59e0b;
+      --teal:      #0d9488;
+      --text:      #1a1208;
+      --muted:     #7a6e63;
+      --border:    #e8e2da;
+      --shadow:    0 4px 20px rgba(26,18,8,0.07);
+      --shadow-lg: 0 16px 56px rgba(26,18,8,0.12);
+      --font:      'Outfit', sans-serif;
+      --font-s:    'Lora', serif;
+      --r:         14px;
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;overflow-x:hidden}
+
+    /* ── LUCIDE ICON DEFAULTS ── */
+    [data-lucide]{display:inline-block;vertical-align:middle;stroke-width:1.8}
+
+    /* ══════════════════════════════════
+       NAV
+    ══════════════════════════════════ */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:200;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1rem 5rem;
+      background:rgba(255,255,255,0.9);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border);
+      transition:box-shadow .3s;
+    }
+    nav.scrolled{box-shadow:var(--shadow)}
+
+    .logo{
+      font-family:var(--font);font-weight:800;font-size:1.4rem;
+      letter-spacing:-.04em;color:var(--text);text-decoration:none;
+      display:flex;align-items:center;gap:.5rem;
+    }
+    .logo-dot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--accent);display:inline-block;
+      animation:pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+
+    nav ul{display:flex;gap:2rem;list-style:none;align-items:center}
+    nav ul a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s}
+    nav ul a:hover{color:var(--text)}
+
+    .nav-cta{
+      display:inline-flex;align-items:center;gap:.4rem;
+      background:var(--accent);color:#fff !important;
+      padding:.55rem 1.3rem;border-radius:50px;
+      font-weight:600 !important;font-size:.88rem !important;
+      transition:background .2s,transform .2s,box-shadow .2s !important;
+      box-shadow:0 4px 14px rgba(232,99,10,.3);
+    }
+    .nav-cta:hover{background:var(--accent-d);transform:translateY(-1px);box-shadow:0 8px 22px rgba(232,99,10,.4) !important}
+
+    /* ══════════════════════════════════
+       HERO
+    ══════════════════════════════════ */
+    .hero-wrap{background:var(--white);border-bottom:1px solid var(--border)}
+    .hero{
+      padding:9rem 5rem 6rem;
+      display:grid;grid-template-columns:1fr 1fr;gap:5rem;
+      align-items:center;max-width:1280px;margin:0 auto;
+    }
+
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:.5rem;
+      background:var(--accent-l);color:var(--accent);
+      font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      padding:.4rem 1rem;border-radius:50px;margin-bottom:1.6rem;
+      animation:fadeUp .5s ease both;
+    }
+
+    h1{
+      font-family:var(--font);font-size:clamp(2.6rem,4vw,4rem);
+      font-weight:800;line-height:1.1;letter-spacing:-.04em;
+      margin-bottom:1.4rem;
+      animation:fadeUp .5s .1s ease both;
+    }
+    h1 .italic-serif{font-family:var(--font-s);font-style:italic;color:var(--accent);font-weight:600}
+
+    .hero-sub{
+      font-size:1.05rem;font-weight:400;color:var(--muted);
+      line-height:1.75;margin-bottom:2.4rem;max-width:440px;
+      animation:fadeUp .5s .2s ease both;
+    }
+    .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .5s .3s ease both}
+
+    .btn-primary{
+      display:inline-flex;align-items:center;gap:.55rem;
+      background:var(--accent);color:#fff;
+      font-family:var(--font);font-weight:700;font-size:.95rem;
+      padding:.9rem 1.9rem;border-radius:50px;text-decoration:none;
+      transition:background .2s,transform .2s,box-shadow .2s;
+      box-shadow:0 6px 22px rgba(232,99,10,.3);
+    }
+    .btn-primary:hover{background:var(--accent-d);transform:translateY(-2px);box-shadow:0 10px 32px rgba(232,99,10,.4)}
+
+    .btn-ghost{
+      display:inline-flex;align-items:center;gap:.5rem;
+      color:var(--text);font-weight:600;font-size:.95rem;
+      text-decoration:none;padding:.9rem 1.7rem;border-radius:50px;
+      border:2px solid var(--border);transition:border-color .2s,background .2s,color .2s;
+    }
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-l)}
+
+    /* hero right panel */
+    .hero-card{
+      background:var(--white);border-radius:22px;
+      box-shadow:var(--shadow-lg);padding:2.4rem;
+      border:1px solid var(--border);position:relative;overflow:hidden;
+      animation:fadeUp .6s .35s ease both;
+    }
+    .hero-card::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:4px;
+      background:linear-gradient(90deg,var(--accent),var(--amber));
+    }
+    .hero-card-label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.6rem}
+
+    .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.8rem}
+    .stat-box{background:var(--surface);border-radius:12px;padding:1.3rem;text-align:center}
+    .stat-num{font-size:2rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:.3rem;letter-spacing:-.03em}
+    .stat-label{font-size:.75rem;color:var(--muted);font-weight:500}
+
+    .hero-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+    .tag{background:var(--accent-l);color:var(--accent);font-size:.75rem;font-weight:600;padding:.3rem .85rem;border-radius:50px}
+
+    .float-badge{
+      position:absolute;right:-1.2rem;bottom:1.8rem;
+      background:var(--white);border-radius:12px;box-shadow:var(--shadow-lg);
+      padding:.9rem 1.3rem;display:flex;align-items:center;gap:.7rem;
+      font-size:.82rem;font-weight:600;border:1px solid var(--border);
+      animation:floatAnim 3.2s ease-in-out infinite;
+    }
+    @keyframes floatAnim{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .live-dot{width:9px;height:9px;background:#22c55e;border-radius:50%;animation:pulse-dot 1.8s ease-in-out infinite}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ══════════════════════════════════
+       CERTIF BAR
+    ══════════════════════════════════ */
+    .certif-bar{
+      background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+      padding:1.6rem 5rem;display:flex;align-items:center;justify-content:center;gap:3.5rem;flex-wrap:wrap;
+    }
+    .certif-item{display:flex;align-items:center;gap:.65rem;color:var(--muted);font-size:.83rem;font-weight:500}
+    .certif-icon{
+      width:34px;height:34px;border-radius:9px;background:var(--accent-l);
+      display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;
+    }
+
+    /* ══════════════════════════════════
+       SECTION LAYOUT
+    ══════════════════════════════════ */
+    .section-wrap{max-width:1200px;margin:0 auto;padding:6rem 2rem}
+    .section-label{
+      display:inline-flex;align-items:center;gap:.4rem;
+      font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent);background:var(--accent-l);padding:.35rem .9rem;border-radius:50px;margin-bottom:1.2rem;
+    }
+    .section-title{
+      font-family:var(--font);font-size:clamp(1.9rem,3vw,2.7rem);font-weight:800;
+      line-height:1.1;letter-spacing:-.03em;margin-bottom:1rem;color:var(--text);
+    }
+    .section-sub{color:var(--muted);font-size:1rem;font-weight:400;line-height:1.75}
+
+    /* ══════════════════════════════════
+       SERVICES CAROUSEL (DYNAMIC)
+    ══════════════════════════════════ */
+    .services-bg{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+    .carousel-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1.2rem}
+
+    .carousel-controls{display:flex;align-items:center;gap:.8rem}
+    .carousel-btn{
+      width:44px;height:44px;border-radius:50%;
+      background:var(--surface);border:1.5px solid var(--border);
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;transition:all .2s;color:var(--text);
+    }
+    .carousel-btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.07)}
+    .carousel-btn:disabled{opacity:.3;cursor:not-allowed}
+
+    .carousel-progress{
+      display:flex;align-items:center;gap:.35rem;
+    }
+    .c-dot{
+      width:7px;height:7px;border-radius:50%;background:var(--border);
+      cursor:pointer;border:none;padding:0;transition:all .25s;
+    }
+    .c-dot.active{background:var(--accent);width:22px;border-radius:50px}
+
+    .carousel-outer{overflow:hidden;border-radius:var(--r)}
+    .carousel-track{display:flex;gap:1.4rem;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+
+    /* autoplay bar */
+    .autoplay-bar{
+      height:3px;background:var(--border);border-radius:50px;margin-top:1.4rem;overflow:hidden;
+    }
+    .autoplay-fill{
+      height:100%;background:var(--accent);border-radius:50px;width:0%;
+      transition:width linear;
+    }
+
+    .service-card{
+      flex:0 0 calc(33.333% - .96rem);
+      background:var(--surface);border-radius:var(--r);padding:2rem;
+      border:2px solid transparent;
+      transition:border-color .25s,box-shadow .25s,transform .25s,background .25s;
+    }
+    .service-card:hover{
+      border-color:var(--accent);
+      box-shadow:0 8px 28px rgba(232,99,10,.1);
+      transform:translateY(-4px);background:var(--white);
+    }
+    .svc-icon{
+      width:52px;height:52px;border-radius:13px;
+      background:var(--accent-l);color:var(--accent);
+      display:flex;align-items:center;justify-content:center;
+      margin-bottom:1.4rem;transition:background .2s;
+    }
+    .service-card:hover .svc-icon{background:var(--accent);color:#fff}
+    .svc-name{font-size:1.05rem;font-weight:700;margin-bottom:.6rem;letter-spacing:-.01em}
+    .svc-desc{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:1.3rem}
+    .svc-link{
+      display:inline-flex;align-items:center;gap:.35rem;
+      color:var(--accent);font-size:.83rem;font-weight:700;text-decoration:none;
+      transition:gap .2s;
+    }
+    .svc-link:hover{gap:.6rem}
+
+    /* ══════════════════════════════════
+       HOW IT WORKS
+    ══════════════════════════════════ */
+    .steps{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;
+      margin-top:3.5rem;position:relative;
+    }
+    .steps::before{
+      content:'';position:absolute;top:2rem;
+      left:calc(12.5% + 1.8rem);right:calc(12.5% + 1.8rem);
+      height:2px;background:linear-gradient(90deg,var(--accent),var(--amber));opacity:.2;
+    }
+    .step{
+      text-align:center;background:var(--white);border-radius:var(--r);
+      padding:2rem 1.4rem;border:2px solid var(--border);
+      transition:border-color .2s,box-shadow .2s,transform .2s;
+    }
+    .step:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-3px)}
+    .step-num{
+      width:50px;height:50px;border-radius:50%;
+      background:var(--accent-l);border:2px solid rgba(232,99,10,.2);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;font-size:.95rem;color:var(--accent);
+      margin:0 auto 1.3rem;position:relative;z-index:1;
+    }
+    .step-icon{color:var(--accent);margin-bottom:.5rem}
+    .step-title{font-weight:700;font-size:.95rem;margin-bottom:.5rem}
+    .step-desc{color:var(--muted);font-size:.84rem;line-height:1.6}
+
+    /* ══════════════════════════════════
+       ZONES
+    ══════════════════════════════════ */
+    .zones-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+    .zones-map{
+      background:var(--white);border:2px solid var(--border);border-radius:22px;
+      padding:2rem;aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+      box-shadow:var(--shadow-lg);overflow:hidden;
+    }
+    .zones-map svg{width:100%;height:100%}
+    .zones-list{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1.8rem}
+    .zone-tag{
+      background:var(--white);border:1.5px solid var(--border);border-radius:8px;
+      padding:.5rem .9rem;font-size:.83rem;color:var(--muted);font-weight:500;
+      transition:all .2s;display:flex;align-items:center;gap:.4rem;
+    }
+    .zone-tag:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-l)}
+
+    /* ══════════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════════ */
+    .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.8rem}
+    .testi-card{
+      background:var(--white);border:2px solid var(--border);border-radius:18px;padding:1.9rem;
+      transition:border-color .2s,box-shadow .2s,transform .2s;
+    }
+    .testi-card:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-3px)}
+    .testi-stars{color:var(--amber);font-size:.88rem;margin-bottom:.9rem;display:flex;gap:.1rem}
+    .testi-text{font-size:.9rem;line-height:1.75;color:var(--text);margin-bottom:1.4rem;font-style:italic}
+    .testi-author{display:flex;align-items:center;gap:.75rem}
+    .author-av{
+      width:40px;height:40px;border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--amber));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:.82rem;color:#fff;flex-shrink:0;
+    }
+    .author-name{font-weight:700;font-size:.88rem}
+    .author-role{font-size:.75rem;color:var(--muted)}
+
+    /* ══════════════════════════════════
+       ARTICLES CAROUSEL
+    ══════════════════════════════════ */
+    .articles-bg{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+    .article-card{
+      flex:0 0 calc(33.333% - .96rem);
+      background:var(--white);border-radius:var(--r);
+      border:2px solid var(--border);overflow:hidden;
+      transition:border-color .25s,box-shadow .25s,transform .25s;
+      position:relative;
+    }
+    .article-card:hover{border-color:var(--accent);box-shadow:0 8px 28px rgba(232,99,10,.1);transform:translateY(-4px)}
+
+    .article-img{
+      width:100%;height:170px;object-fit:cover;display:block;
+      background:linear-gradient(135deg,var(--accent-l),var(--surface));
+      display:flex;align-items:center;justify-content:center;color:var(--accent);
+      position:relative;overflow:hidden;
+    }
+    .article-img-icon{opacity:.35}
+    .article-img-bg{
+      position:absolute;inset:0;
+      display:flex;align-items:center;justify-content:center;
+    }
+
+    .new-badge{
+      position:absolute;top:.85rem;left:.85rem;
+      background:var(--accent);color:#fff;
+      font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+      padding:.25rem .65rem;border-radius:50px;
+      display:flex;align-items:center;gap:.3rem;
+      box-shadow:0 3px 10px rgba(232,99,10,.4);
+      animation:badge-pop .4s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes badge-pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
+    .article-body{padding:1.5rem}
+    .article-cat{
+      font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+      color:var(--accent);margin-bottom:.6rem;display:flex;align-items:center;gap:.35rem;
+    }
+    .article-title{font-size:1rem;font-weight:700;line-height:1.4;margin-bottom:.6rem;letter-spacing:-.01em}
+    .article-excerpt{font-size:.83rem;color:var(--muted);line-height:1.65;margin-bottom:1.2rem}
+    .article-meta{
+      display:flex;align-items:center;justify-content:space-between;
+      font-size:.75rem;color:var(--muted);padding-top:1rem;border-top:1px solid var(--border);
+    }
+    .article-date{display:flex;align-items:center;gap:.3rem}
+    .article-read{
+      display:inline-flex;align-items:center;gap:.3rem;
+      color:var(--accent);font-weight:600;text-decoration:none;
+      transition:gap .2s;font-size:.75rem;
+    }
+    .article-read:hover{gap:.55rem}
+
+    /* ══════════════════════════════════
+       CTA
+    ══════════════════════════════════ */
+    .cta-section{padding:7rem 2rem;text-align:center}
+    .cta-box{
+      background:linear-gradient(135deg,var(--accent) 0%,var(--accent-d) 60%,#7c2d00 100%);
+      border-radius:26px;padding:5rem 3rem;max-width:800px;margin:0 auto;
+      position:relative;overflow:hidden;
+    }
+    .cta-box::before{content:'';position:absolute;top:-70px;right:-70px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.05)}
+    .cta-box::after{content:'';position:absolute;bottom:-90px;left:-50px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.04)}
+    .cta-box .section-title{color:#fff;margin-bottom:.9rem}
+    .cta-box .section-sub{color:rgba(255,255,255,.75);margin:0 auto 2.4rem;max-width:480px}
+    .cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+
+    .btn-white{
+      display:inline-flex;align-items:center;gap:.55rem;
+      background:#fff;color:var(--accent);font-weight:700;font-size:.95rem;
+      padding:.9rem 2rem;border-radius:50px;text-decoration:none;
+      transition:transform .2s,box-shadow .2s;box-shadow:0 6px 22px rgba(0,0,0,.15);
+    }
+    .btn-white:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,0,0,.25)}
+    .btn-outline-w{
+      display:inline-flex;align-items:center;gap:.5rem;color:#fff;
+      font-weight:600;font-size:.95rem;text-decoration:none;
+      padding:.9rem 1.7rem;border-radius:50px;border:2px solid rgba(255,255,255,.4);
+      transition:background .2s,border-color .2s;
+    }
+    .btn-outline-w:hover{background:rgba(255,255,255,.1);border-color:#fff}
+    .cta-phone{color:rgba(255,255,255,.65);font-size:.85rem;margin-top:1.8rem;position:relative;z-index:1}
+    .cta-phone a{color:#fff;font-weight:700;text-decoration:none}
+
+    /* ══════════════════════════════════
+       FOOTER
+    ══════════════════════════════════ */
+    footer{background:var(--text);padding:3rem 5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    footer .logo{color:#fff}
+    footer .logo .logo-dot{background:var(--accent)}
+    .footer-links{display:flex;gap:2rem}
+    .footer-links a{color:rgba(255,255,255,.4);font-size:.83rem;text-decoration:none;transition:color .2s}
+    .footer-links a:hover{color:rgba(255,255,255,.8)}
+    .footer-copy{color:rgba(255,255,255,.3);font-size:.8rem}
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media(max-width:960px){
+      nav{padding:1rem 1.5rem}
+      nav ul{display:none}
+      .hero{grid-template-columns:1fr;padding:7rem 1.5rem 4rem}
+      .float-badge{display:none}
+      .section-wrap{padding:4rem 1.5rem}
+      .service-card,.article-card{flex:0 0 calc(88% - .5rem)}
+      .steps{grid-template-columns:1fr 1fr}
+      .steps::before{display:none}
+      .testi-grid{grid-template-columns:1fr}
+      .zones-inner{grid-template-columns:1fr}
+      footer{flex-direction:column;text-align:center;padding:2.5rem 1.5rem}
+      .certif-bar{padding:1.5rem;gap:1.5rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="mainNav">
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>
+    2DY<span style="color:var(--accent)">CONNECT</span>
+  </a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#comment">Processus</a></li>
+    <li><a href="#zones">Zones</a></li>
+    <li><a href="#articles">Actualités</a></li>
+    <li><a href="#contact" class="nav-cta">
+      <i data-lucide="phone" style="width:14px;height:14px"></i> Devis gratuit
+    </a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div>
+      <div class="hero-badge">
+        <i data-lucide="map-pin" style="width:12px;height:12px"></i>
+        Experts télécom — Saint-Priest & région lyonnaise
+      </div>
+      <h1>Votre fibre,<br/><span class="italic-serif">raccordée</span><br/>sans obstacle.</h1>
+      <p class="hero-sub">Spécialistes du débouchage de fourreau, de la détection de réseaux enterrés et du raccordement fibre optique. Intervention rapide pour particuliers et professionnels.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          <i data-lucide="phone" style="width:16px;height:16px"></i>
+          Devis gratuit
+        </a>
+        <a href="#services" class="btn-ghost">
+          Nos services
+          <i data-lucide="arrow-right" style="width:15px;height:15px"></i>
+        </a>
+      </div>
+    </div>
+
+    <div style="position:relative">
+      <div class="hero-card">
+        <div class="hero-card-label">Pourquoi nous choisir</div>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-num">+500</div><div class="stat-label">Chantiers réalisés</div></div>
+          <div class="stat-box"><div class="stat-num">48h</div><div class="stat-label">Délai d'intervention</div></div>
+          <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Raccordements garantis</div></div>
+          <div class="stat-box"><div class="stat-num">4.8★</div><div class="stat-label">Note moyenne clients</div></div>
+        </div>
+        <div class="hero-tags">
+          <span class="tag">📡 Tous opérateurs</span>
+          <span class="tag">🛡️ Certifié</span>
+          <span class="tag">📍 Région lyonnaise</span>
+        </div>
+      </div>
+      <div class="float-badge">
+        <div class="live-dot"></div>
+        Disponible sous 48h
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CERTIF BAR ══ -->
+<div class="certif-bar">
+  <div class="certif-item">
+    <div class="certif-icon"><i data-lucide="radio" style="width:17px;height:17px"></i></div>
+    Tous opérateurs téléphoniques
+  </div>
+  <div class="certif-item">
+    <div class="certif-icon"><i data-lucide="award" style="width:17px;height:17px"></i></div>
+    Certifié & Accrédité
+  </div>
+  <div class="certif-item">
+    <div class="certif-icon"><i data-lucide="file-text" style="width:17px;height:17px"></i></div>
+    Devis gratuit sous 24h
+  </div>
+  <div class="certif-item">
+    <div class="certif-icon"><i data-lucide="map-pin" style="width:17px;height:17px"></i></div>
+    Saint-Priest & Région Lyonnaise
+  </div>
+</div>
+
+<!-- ══ SERVICES CAROUSEL ══ -->
+<div class="services-bg" id="services">
+  <div class="section-wrap">
+    <div class="carousel-header">
+      <div>
+        <div class="section-label"><i data-lucide="wrench" style="width:11px;height:11px"></i> Ce qu'on fait</div>
+        <h2 class="section-title">Nos prestations<br/>télécom</h2>
+        <p class="section-sub" style="max-width:360px;margin-top:.4rem">Chaque intervention est réalisée par nos techniciens avec le matériel adapté.</p>
+      </div>
+      <div class="carousel-controls">
+        <div class="carousel-progress" id="svcDots"></div>
+        <button class="carousel-btn" id="svcPrev" aria-label="Précédent">
+          <i data-lucide="chevron-left" style="width:18px;height:18px"></i>
+        </button>
+        <button class="carousel-btn" id="svcNext" aria-label="Suivant">
+          <i data-lucide="chevron-right" style="width:18px;height:18px"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="carousel-outer">
+      <div class="carousel-track" id="svcTrack">
+        <div class="service-card">
+          <div class="svc-icon"><i data-lucide="search" style="width:22px;height:22px"></i></div>
+          <div class="svc-name">Recherche de regard télécom</div>
+          <p class="svc-desc">Localisation de votre regard France Télécom rendu inaccessible par des aménagements. Détection non-invasive avec équipement professionnel.</p>
+          <a href="#contact" class="svc-link">En savoir plus <i data-lucide="arrow-right" style="width:13px;height:13px"></i></a>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon"><i data-lucide="tool" style="width:22px;height:22px"></i></div>
+          <div class="svc-name">Débouchage de fourreau</div>
+          <p class="svc-desc">Déblocage de gaine télécom obstruée ou bloquée. Localisation précise du point de blocage et intervention pour rétablir le passage du câble.</p>
+          <a href="#contact" class="svc-link">En savoir plus <i data-lucide="arrow-right" style="width:13px;height:13px"></i></a>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon"><i data-lucide="zap" style="width:22px;height:22px"></i></div>
+          <div class="svc-name">Raccordement fibre optique</div>
+          <p class="svc-desc">Passage du câble fibre, aiguillage et raccordement complet. Compatible tous opérateurs : Orange, SFR, Bouygues, Free.</p>
+          <a href="#contact" class="svc-link">En savoir plus <i data-lucide="arrow-right" style="width:13px;height:13px"></i></a>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon"><i data-lucide="layers" style="width:22px;height:22px"></i></div>
+          <div class="svc-name">Détection réseaux enterrés</div>
+          <p class="svc-desc">Identification et cartographie des réseaux télécoms souterrains avant tous travaux. Évitez les dommages avec notre expertise terrain.</p>
+          <a href="#contact" class="svc-link">En savoir plus <i data-lucide="arrow-right" style="width:13px;height:13px"></i></a>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon"><i data-lucide="shovel" style="width:22px;height:22px"></i></div>
+          <div class="svc-name">Création de tranchée</div>
+          <p class="svc-desc">Réalisation de tranchées pour pose de fourreau télécom sur voie privée. Remise en état soignée après travaux.</p>
+          <a href="#contact" class="svc-link">En savoir plus <i data-lucide="arrow-right" style="width:13px;height:13px"></i></a>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon"><i data-lucide="cable" style="width:22px;height:22px"></i></div>
+          <div class="svc-name">Réparation de câbles</div>
+          <p class="svc-desc">Rétablissement de votre réseau après dommage (arbre tombé, casse accidentelle). Intervention d'urgence disponible pour les professionnels.</p>
+          <a href="#contact" class="svc-link">En savoir plus <i data-lucide="arrow-right" style="width:13px;height:13px"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="autoplay-bar"><div class="autoplay-fill" id="svcAutoplay"></div></div>
+  </div>
+</div>
+
+<!-- ══ HOW ══ -->
+<div style="background:var(--bg)" id="comment">
+  <div class="section-wrap" style="text-align:center">
+    <div class="section-label"><i data-lucide="list-ordered" style="width:11px;height:11px"></i> Processus</div>
+    <h2 class="section-title">Intervention en 4 étapes</h2>
+    <p class="section-sub" style="max-width:460px;margin:0 auto">Un accompagnement transparent, du premier contact à la mise en service.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div style="color:var(--accent);margin-bottom:.7rem"><i data-lucide="message-circle" style="width:22px;height:22px"></i></div>
+        <div class="step-title">Prise de contact</div>
+        <p class="step-desc">Appelez-nous ou remplissez le formulaire. Réponse garantie sous 24h avec un premier diagnostic.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div style="color:var(--accent);margin-bottom:.7rem"><i data-lucide="file-check" style="width:22px;height:22px"></i></div>
+        <div class="step-title">Devis gratuit</div>
+        <p class="step-desc">Devis détaillé et sans engagement envoyé sous 24h après analyse de votre situation.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div style="color:var(--accent);margin-bottom:.7rem"><i data-lucide="hard-hat" style="width:22px;height:22px"></i></div>
+        <div class="step-title">Intervention</div>
+        <p class="step-desc">Nos techniciens interviennent sous 48h avec le matériel adapté. Travaux propres et rapides.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div style="color:var(--accent);margin-bottom:.7rem"><i data-lucide="check-circle-2" style="width:22px;height:22px"></i></div>
+        <div class="step-title">Raccordement garanti</div>
+        <p class="step-desc">Votre connexion est opérationnelle. Nous assurons le suivi et restons disponibles.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ZONES ══ -->
+<div style="background:var(--white);border-top:1px solid var(--border)" id="zones">
+  <div class="section-wrap">
+    <div class="zones-inner">
+      <div>
+        <div class="section-label"><i data-lucide="map" style="width:11px;height:11px"></i> Zone de couverture</div>
+        <h2 class="section-title">Nous intervenons<br/>autour de Lyon</h2>
+        <p class="section-sub">Basés à Saint-Priest, nous couvrons l'ensemble de la région lyonnaise pour tous types d'interventions télécom.</p>
+        <div class="zones-list">
+          <div class="zone-tag"><i data-lucide="map-pin" style="width:12px;height:12px;color:var(--accent)"></i> Saint-Priest</div>
+          <div class="zone-tag"><i data-lucide="map-pin" style="width:12px;height:12px;color:var(--accent)"></i> Lyon</div>
+          <div class="zone-tag"><i data-lucide="map-pin" style="width:12px;height:12px;color:var(--accent)"></i> Vénissieux</div>
+          <div class="zone-tag"><i data-lucide="map-pin" style="width:12px;height:12px;color:var(--accent)"></i> Mions</div>
+          <div class="zone-tag"><i data-lucide="map-pin" style="width:12px;height:12px;color:var(--accent)"></i> Bron</div>
+          <div class="zone-tag"><i data-lucide="map-pin" style="width:12px;height:12px;color:var(--accent)"></i> Décines</div>
+          <div class="zone-tag"><i data-lucide="map-pin" style="width:12px;height:12px;color:var(--accent)"></i> Meyzieu</div>
+          <div class="zone-tag"><i data-lucide="map-pin" style="width:12px;height:12px;color:var(--accent)"></i> Corbas</div>
+          <div class="zone-tag"><i data-lucide="map-pin" style="width:12px;height:12px;color:var(--accent)"></i> Chassieu</div>
+          <div class="zone-tag"><i data-lucide="plus-circle" style="width:12px;height:12px;color:var(--accent)"></i> & alentours</div>
+        </div>
+      </div>
+      <div class="zones-map">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="mglow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(232,99,10,0.07)"/>
+              <stop offset="100%" stop-color="rgba(232,99,10,0.01)"/>
+            </radialGradient>
+          </defs>
+          <rect width="300" height="300" rx="12" fill="url(#mglow)"/>
+          <g stroke="rgba(232,99,10,0.08)" stroke-width="1">
+            <line x1="0" y1="60" x2="300" y2="60"/><line x1="0" y1="120" x2="300" y2="120"/>
+            <line x1="0" y1="180" x2="300" y2="180"/><line x1="0" y1="240" x2="300" y2="240"/>
+            <line x1="60" y1="0" x2="60" y2="300"/><line x1="120" y1="0" x2="120" y2="300"/>
+            <line x1="180" y1="0" x2="180" y2="300"/><line x1="240" y1="0" x2="240" y2="300"/>
+          </g>
+          <circle cx="150" cy="150" r="95" fill="rgba(232,99,10,0.04)" stroke="rgba(232,99,10,0.15)" stroke-width="1" stroke-dasharray="6 4"/>
+          <circle cx="150" cy="150" r="52" fill="rgba(232,99,10,0.06)" stroke="rgba(232,99,10,0.3)" stroke-width="1.5"/>
+          <circle cx="165" cy="160" r="9" fill="rgba(232,99,10,0.2)" stroke="#e8630a" stroke-width="2"/>
+          <circle cx="165" cy="160" r="4" fill="#e8630a"/>
+          <text x="178" y="158" fill="#e8630a" font-size="9" font-family="Outfit,sans-serif" font-weight="700">Saint-Priest</text>
+          <circle cx="128" cy="138" r="6" fill="rgba(232,99,10,0.3)" stroke="#e8630a" stroke-width="1.5"/>
+          <text x="96" y="131" fill="#7a6e63" font-size="8" font-family="Outfit,sans-serif" font-weight="600">Lyon</text>
+          <circle cx="155" cy="178" r="4" fill="rgba(245,158,11,0.75)"/>
+          <text x="161" y="182" fill="#7a6e63" font-size="7" font-family="Outfit,sans-serif">Mions</text>
+          <circle cx="138" cy="158" r="4" fill="rgba(245,158,11,0.75)"/>
+          <text x="96" y="162" fill="#7a6e63" font-size="7" font-family="Outfit,sans-serif">Vénissieux</text>
+          <circle cx="178" cy="140" r="4" fill="rgba(245,158,11,0.75)"/>
+          <text x="183" y="144" fill="#7a6e63" font-size="7" font-family="Outfit,sans-serif">Bron</text>
+          <circle cx="196" cy="124" r="3" fill="rgba(245,158,11,0.55)"/>
+          <text x="200" y="127" fill="#a89e93" font-size="7" font-family="Outfit,sans-serif">Décines</text>
+          <circle cx="148" cy="194" r="3" fill="rgba(245,158,11,0.55)"/>
+          <text x="153" y="197" fill="#a89e93" font-size="7" font-family="Outfit,sans-serif">Corbas</text>
+          <circle cx="165" cy="160" r="9" fill="none" stroke="#e8630a" stroke-width="1.5" opacity=".5">
+            <animate attributeName="r" values="9;26;9" dur="2.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".5;0;.5" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AVIS ══ -->
+<div style="background:var(--surface);border-top:1px solid var(--border)" id="avis">
+  <div class="section-wrap">
+    <div class="section-label"><i data-lucide="star" style="width:11px;height:11px"></i> Ils nous font confiance</div>
+    <h2 class="section-title">Avis clients</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">« Intervention rapide et efficace pour retrouver mon regard télécom enterré sous une terrasse. En moins de 2h, tout était réglé. Je recommande vivement ! »</p>
+        <div class="testi-author"><div class="author-av">JP</div><div><div class="author-name">Jean-Pierre M.</div><div class="author-role">Particulier – Saint-Priest</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">« Notre fourreau était bloqué depuis des semaines, l'opérateur ne voulait pas intervenir. 2DY CONNECT a réglé le problème rapidement et à un tarif très correct. »</p>
+        <div class="testi-author"><div class="author-av">ML</div><div><div class="author-name">Marie-Laure D.</div><div class="author-role">Particulier – Mions</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★☆</div>
+        <p class="testi-text">« Très professionnels, ils ont localisé nos réseaux enterrés avant les travaux de notre parking. Rapport détaillé et intervention soignée. »</p>
+        <div class="testi-author"><div class="author-av">TR</div><div><div class="author-name">Thomas R.</div><div class="author-role">Gérant PME – Lyon 8e</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ARTICLES CAROUSEL ══ -->
+<div class="articles-bg" id="articles">
+  <div class="section-wrap">
+    <div class="carousel-header">
+      <div>
+        <div class="section-label"><i data-lucide="newspaper" style="width:11px;height:11px"></i> Actualités</div>
+        <h2 class="section-title">Nos derniers articles</h2>
+        <p class="section-sub" style="max-width:360px;margin-top:.4rem">Conseils, guides et actualités du secteur télécom et fibre optique.</p>
+      </div>
+      <div class="carousel-controls">
+        <div class="carousel-progress" id="artDots"></div>
+        <button class="carousel-btn" id="artPrev" aria-label="Précédent">
+          <i data-lucide="chevron-left" style="width:18px;height:18px"></i>
+        </button>
+        <button class="carousel-btn" id="artNext" aria-label="Suivant">
+          <i data-lucide="chevron-right" style="width:18px;height:18px"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="carousel-outer">
+      <div class="carousel-track" id="artTrack">
+
+        <!-- Article 1 — NOUVEAU -->
+        <div class="article-card">
+          <div class="article-img" style="background:linear-gradient(135deg,#fff3eb,#fde8d4)">
+            <div class="article-img-bg"><i data-lucide="wifi" style="width:64px;height:64px" class="article-img-icon"></i></div>
+            <div class="new-badge"><i data-lucide="sparkles" style="width:10px;height:10px"></i> Nouveau</div>
+          </div>
+          <div class="article-body">
+            <div class="article-cat"><i data-lucide="zap" style="width:11px;height:11px"></i> Fibre optique</div>
+            <div class="article-title">Pourquoi votre fibre n'arrive pas jusqu'à la maison ?</div>
+            <p class="article-excerpt">Les problèmes de gaine obstruée sont la première cause de raccordement impossible. Voici comment les identifier et les résoudre.</p>
+            <div class="article-meta">
+              <div class="article-date"><i data-lucide="calendar" style="width:11px;height:11px"></i> 3 mars 2025</div>
+              <a href="#" class="article-read">Lire <i data-lucide="arrow-right" style="width:11px;height:11px"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Article 2 — NOUVEAU -->
+        <div class="article-card">
+          <div class="article-img" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5)">
+            <div class="article-img-bg"><i data-lucide="search" style="width:64px;height:64px" class="article-img-icon" style="color:#059669"></i></div>
+            <div class="new-badge"><i data-lucide="sparkles" style="width:10px;height:10px"></i> Nouveau</div>
+          </div>
+          <div class="article-body">
+            <div class="article-cat"><i data-lucide="layers" style="width:11px;height:11px"></i> Réseaux enterrés</div>
+            <div class="article-title">Comment retrouver un regard télécom enterré sous votre terrasse ?</div>
+            <p class="article-excerpt">Guide complet pour localiser votre regard France Télécom disparu sous des aménagements extérieurs. Techniques et équipements utilisés.</p>
+            <div class="article-meta">
+              <div class="article-date"><i data-lucide="calendar" style="width:11px;height:11px"></i> 18 fév. 2025</div>
+              <a href="#" class="article-read">Lire <i data-lucide="arrow-right" style="width:11px;height:11px"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Article 3 -->
+        <div class="article-card">
+          <div class="article-img" style="background:linear-gradient(135deg,#eff6ff,#dbeafe)">
+            <div class="article-img-bg"><i data-lucide="tool" style="width:64px;height:64px" class="article-img-icon"></i></div>
+          </div>
+          <div class="article-body">
+            <div class="article-cat"><i data-lucide="wrench" style="width:11px;height:11px"></i> Travaux</div>
+            <div class="article-title">Débouchage de fourreau : quand faut-il faire appel à un professionnel ?</div>
+            <p class="article-excerpt">Tentatives en bricolage ou intervention professionnelle ? On vous explique les risques et quand il vaut mieux déléguer.</p>
+            <div class="article-meta">
+              <div class="article-date"><i data-lucide="calendar" style="width:11px;height:11px"></i> 5 jan. 2025</div>
+              <a href="#" class="article-read">Lire <i data-lucide="arrow-right" style="width:11px;height:11px"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Article 4 -->
+        <div class="article-card">
+          <div class="article-img" style="background:linear-gradient(135deg,#fefce8,#fef9c3)">
+            <div class="article-img-bg"><i data-lucide="map" style="width:64px;height:64px" class="article-img-icon"></i></div>
+          </div>
+          <div class="article-body">
+            <div class="article-cat"><i data-lucide="map-pin" style="width:11px;height:11px"></i> Région lyonnaise</div>
+            <div class="article-title">Déploiement fibre dans le Rhône : où en est-on en 2025 ?</div>
+            <p class="article-excerpt">État des lieux du déploiement THD sur la métropole lyonnaise. Quelles communes sont raccordées, lesquelles attendent encore ?</p>
+            <div class="article-meta">
+              <div class="article-date"><i data-lucide="calendar" style="width:11px;height:11px"></i> 20 déc. 2024</div>
+              <a href="#" class="article-read">Lire <i data-lucide="arrow-right" style="width:11px;height:11px"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Article 5 -->
+        <div class="article-card">
+          <div class="article-img" style="background:linear-gradient(135deg,#fdf4ff,#f3e8ff)">
+            <div class="article-img-bg"><i data-lucide="shield-check" style="width:64px;height:64px" class="article-img-icon"></i></div>
+          </div>
+          <div class="article-body">
+            <div class="article-cat"><i data-lucide="shield" style="width:11px;height:11px"></i> Réglementation</div>
+            <div class="article-title">Qui est responsable du raccordement sur voie privée ?</div>
+            <p class="article-excerpt">Entre l'opérateur, le propriétaire et la collectivité : comprendre les responsabilités de chacun lors des travaux de raccordement.</p>
+            <div class="article-meta">
+              <div class="article-date"><i data-lucide="calendar" style="width:11px;height:11px"></i> 8 nov. 2024</div>
+              <a href="#" class="article-read">Lire <i data-lucide="arrow-right" style="width:11px;height:11px"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="autoplay-bar"><div class="autoplay-fill" id="artAutoplay"></div></div>
+  </div>
+</div>
+
+<!-- ══ CTA ══ -->
+<div class="cta-section" id="contact">
+  <div class="cta-box">
+    <div class="section-label" style="background:rgba(255,255,255,.15);color:#fff">
+      <i data-lucide="phone-call" style="width:11px;height:11px"></i> Contact
+    </div>
+    <h2 class="section-title" style="margin-top:1rem">Prêt à être raccordé<br/>à la fibre ?</h2>
+    <p class="section-sub">Devis gratuit et sans engagement sous 24h. Nos techniciens se déplacent sur Saint-Priest et toute la région lyonnaise.</p>
+    <div class="cta-actions">
+      <a href="/cdn-cgi/l/email-protection#f2919d9c86939186b2c0968b919d9c9c979186dc9480" class="btn-white">
+        <i data-lucide="mail" style="width:16px;height:16px"></i>
+        Envoyer un message
+      </a>
+      <a href="tel:+33XXXXXXXXX" class="btn-outline-w">
+        <i data-lucide="phone" style="width:16px;height:16px"></i>
+        Nous appeler
+      </a>
+    </div>
+    <div class="cta-phone">Disponible du lundi au vendredi · <a href="tel:+33XXXXXXXXX">01 XX XX XX XX</a></div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>
+    2DY<span style="color:#f97316">CONNECT</span>
+  </a>
+  <div class="footer-links">
+    <a href="#">Mentions légales</a>
+    <a href="#">Confidentialité</a>
+    <a href="#">Cookies</a>
+  </div>
+  <div class="footer-copy">© 2025 2DY CONNECT — Saint-Priest (69800)</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ─── Init Lucide icons ───
+lucide.createIcons();
+
+// ─── Nav scroll shadow ───
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ─── Generic Carousel Factory ───
+function makeCarousel(trackId, prevId, nextId, dotsId, autoplayId, autoplayMs) {
+  const track   = document.getElementById(trackId);
+  const cards   = Array.from(track.children);
+  const prevBtn = document.getElementById(prevId);
+  const nextBtn = document.getElementById(nextId);
+  const dotsEl  = document.getElementById(dotsId);
+  const fillEl  = document.getElementById(autoplayId);
+
+  let current = 0;
+  let autoTimer = null;
+  let fillTimer  = null;
+  const GAP = 22;
+
+  const vis = () => window.innerWidth < 700 ? 1 : window.innerWidth < 1020 ? 2 : 3;
+  const total = () => Math.max(1, Math.ceil(cards.length / vis()));
+
+  function cardW() {
+    const ow = track.parentElement.clientWidth;
+    return (ow - GAP * (vis() - 1)) / vis();
+  }
+
+  function resizeCards() {
+    const cw = cardW();
+    cards.forEach(c => { c.style.flex = `0 0 ${cw}px`; });
+  }
+
+  function buildDots() {
+    dotsEl.innerHTML = '';
+    for (let i = 0; i < total(); i++) {
+      const b = document.createElement('button');
+      b.className = 'c-dot' + (i === current ? ' active' : '');
+      b.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(b);
+    }
+  }
+
+  function goTo(idx) {
+    current = Math.max(0, Math.min(idx, total() - 1));
+    const offset = current * (cardW() + GAP) * vis();
+    track.style.transform = `translateX(-${offset}px)`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current >= total() - 1;
+    buildDots();
+    resetAutoplay();
+  }
+
+  // autoplay fill bar
+  function resetAutoplay() {
+    clearInterval(fillTimer);
+    fillEl.style.transition = 'none';
+    fillEl.style.width = '0%';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        fillEl.style.transition = `width ${autoplayMs}ms linear`;
+        fillEl.style.width = '100%';
+      });
+    });
+  }
+
+  function startAutoplay() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => {
+      goTo(current < total() - 1 ? current + 1 : 0);
+    }, autoplayMs);
+    resetAutoplay();
+  }
+
+  prevBtn.addEventListener('click', () => { goTo(current - 1); });
+  nextBtn.addEventListener('click', () => { goTo(current + 1); });
+
+  // pause on hover
+  track.parentElement.addEventListener('mouseenter', () => { clearInterval(autoTimer); clearInterval(fillTimer); });
+  track.parentElement.addEventListener('mouseleave', () => startAutoplay());
+
+  // swipe
+  let sx = 0;
+  track.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) goTo(current + (dx < 0 ? 1 : -1));
+  });
+
+  window.addEventListener('resize', () => { resizeCards(); goTo(current); });
+
+  // init
+  resizeCards();
+  buildDots();
+  prevBtn.disabled = true;
+  startAutoplay();
+}
+
+// ─── Launch both carousels ───
+makeCarousel('svcTrack', 'svcPrev'
